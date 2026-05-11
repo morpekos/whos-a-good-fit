@@ -1,0 +1,316 @@
+:root {
+  --panel: #F2EFE9;
+  --background: #fdfbf6;
+  --button: #f0ede8;
+  --muted: #706f69;
+  --light: #c2bfb1;
+  --text: #2B2B2A;
+  --border: #dfdcd6;
+}
+
+/* GLOBAL STYLES */
+body {
+  font-family: rethink sans;
+  padding: 0px; margin: 0px;
+  font-size: 14px;
+  background: var(--background);
+  color: var(--text);
+}
+
+::-webkit-scrollbar {
+  width: 1px;
+}
+
+@font-face {
+  font-family: HAL Timezone;
+  src: url(HALTimezoneBook.ttf);
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: HAL Timezone;
+  src: url(HALTimezoneBold.ttf);
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  font-size: 14px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0; background: var(--background);
+  z-index: 1;
+}
+
+.about {
+  padding: 8px 12px; cursor: pointer; border-radius: 8px;
+  border: none; background: none;
+  font-family: rethink sans;
+  transition: all 0.3s ease;
+}
+.about:hover { background: var(--button); }
+
+.logo { font-weight: 700; font-size: 16px; font-family: HAL Timezone; }
+
+a { text-decoration: underline; color: var(--text); }
+
+.top-s { margin-top: 12px; }
+.top-m { margin-top: 24px; }
+
+
+/* MAIN SECTION STYLES */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  align-items: start;
+}
+
+.filter-side {
+  padding: 20px; overflow: auto;
+  height: calc(100vh - 94px);
+  border-right: 1px solid var(--border);
+  position: sticky; top: 54px; z-index: 0;
+}
+
+.results-side {
+  display: grid; gap: 20px; padding: 20px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.dog-card {
+  background: var(--panel);
+  padding: 12px 16px;
+  border-radius: 4px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dog-card img {
+  width: calc(100% + 32px);
+  margin: -12px -16px 0 -16px;
+  border-radius: 4px 4px 0px 0px;
+  height: 240px;
+  object-fit: cover; object-position: top;
+}
+
+.dog-breed {
+  font-weight: 700; font-family: HAL Timezone;
+  margin: 8px 0 2px 0; font-size: 16px;
+}
+
+.border {
+  height: 1px; background: var(--border);
+  width: calc(100% + 40px); margin: 20px -20px;
+}
+
+.information-flex, .filter-pills {
+  display: flex; gap: 12px;
+}
+
+.filter-group, .information-flex div, .progress-text {
+  font-family: IBM Plex Mono; color: var(--muted);
+  font-size: 10px; text-transform: uppercase;
+}
+
+.filter-pill {
+  padding: 6px 12px;
+  background: var(--button);
+  border-radius: 128px;
+  font-size: 14px;
+  transition: all 0.5s ease;
+  cursor: pointer;
+}
+
+.filter-pill:hover {
+  background: var(--light);
+}
+
+.filter-pill.active {
+  background-color: var(--light);
+}
+
+/* slider created following this guide: https://medium.com/@predragdavidovic10/native-dual-range-slider-html-css-javascript-91e778134816 and help with claude */
+
+.range_container { display: flex; flex-direction: column; margin-top: 24px; }
+.sliders_control { position: relative; min-height: 24px; }
+.form_control { display: flex; justify-content: space-between; }
+.label { font-size: 13px; }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  height: 4px; width: 100%;
+  position: absolute;
+  background-color: #E5E1DA;
+  pointer-events: none;
+}
+.fromSlider { height: 0 !important; z-index: 1; }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; pointer-events: all;
+  width: 20px; height: 20px;
+  background-color: var(--muted);
+  border-radius: 50%; cursor: pointer;
+  transition: all 0.5s ease;
+}
+input[type=range]::-moz-range-thumb {
+  pointer-events: all; width: 20px; height: 20px;
+  background-color: var(--muted);
+  border-radius: 50%; cursor: pointer; border: none;
+}
+input[type=range]::-webkit-slider-thumb:hover { background: var(--text); }
+
+
+/* checkbox modified from this w3school tutorial: https://www.w3schools.com/howto/howto_css_custom_checkbox.asp */
+
+.container {
+  display: block;
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Hide the browser's default checkbox */
+.container input {
+  position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+  position: absolute; border-radius: 4px;
+  top: 0; left: 0;
+  height: 20px; width: 20px;
+  background-color: var(--button);
+  transition: all 0.2s ease;
+}
+
+.container:hover input ~ .checkmark { background-color: var(--light); }
+.container input:checked ~ .checkmark { background-color: var(--muted); }
+.checkmark:after { content: ""; position: absolute; display: none; }
+.container input:checked ~ .checkmark:after { display: block; }
+
+.container .checkmark:after {
+  left: 7px;
+  top: 4px;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+
+.checkbox-group {
+  display: flex; gap: 20px; margin-top: 12px; justify-content: space-between;
+}
+
+/* modal modified from this w3school tutorial: https://www.w3schools.com/howto/howto_css_modals.asp */
+.modal {
+  display: none; position: fixed; z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow-y: auto;
+  background-color: rgba(0,0,0,0.4);
+  -webkit-animation-name: fadeIn;
+  -webkit-animation-duration: 0.3s;
+  animation-name: fadeIn;
+  animation-duration: 0.3s;
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 100px auto 100px auto;
+  padding: 20px;
+  width: 600px; height: 630px; overflow: none;
+  border-radius: 12px;
+  -webkit-animation-name: slideIn;
+  -webkit-animation-duration: 0.3s;
+  animation-name: slideIn;
+  animation-duration: 0.3s;
+}
+
+.modal-content img {
+  border-radius: 8px; width: 100%; height: 400px; object-fit: cover; object-position: top;
+}
+
+.modal-header {
+  font-size: 24px; font-family: HAL Timezone; margin-top: 12px; font-weight: 700;
+  margin-bottom: 24px;
+}
+
+@-webkit-keyframes slideIn {
+  from {bottom: -300px; opacity: 0} 
+  to {bottom: 0; opacity: 1}
+}
+
+@keyframes slideIn {
+  from {bottom: -300px; opacity: 0}
+  to {bottom: 0; opacity: 1}
+}
+
+@-webkit-keyframes fadeIn {
+  from {opacity: 0} 
+  to {opacity: 1}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0} 
+  to {opacity: 1}
+}
+
+@media (max-width: 1040px) {
+  .results-side { grid-template-columns: 1fr 1fr; }
+  .main { grid-template-columns: 1fr 2fr; }
+}
+
+@media (max-width: 700px) {
+  .main { display: flex; flex-direction: column; }
+  .filter-side { width: calc(100% - 40px); height: auto; position: static; z-index: 0; }
+}
+
+.progress-container {
+  width: 100%;
+  background-color: var(--panel);
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--light);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.dog-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+
+.progress-flex, .status {
+  display: flex; gap: 8px; align-items: center;
+}
+
+.green-status {
+  width: 12px; height: 12px; background: #b4d9a2; border-radius: 120px;
+}
+
+.yellow-status {
+  width: 12px; height: 12px; background: #fcecb1; border-radius: 120px;
+}
+
+.red-status {
+  width: 12px; height: 12px; background: #ffcece; border-radius: 120px;
+}

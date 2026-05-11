@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="shiba.svg">
+
+  <title>who's a good fit?</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">who's a good fit?</div>
+    <button data-modal="about-modal" class="about">About</button>
+  </nav>
+
+  <section class="main">
+    <!-- DOG BREED FILTERS -->
+    <div class="filter-side">
+      <div class="filter-group">Size</div>
+      <div class="filter-pills top-s" id="size-pills">
+        <div class="filter-pill">XS</div>
+        <div class="filter-pill">SM</div>
+        <div class="filter-pill">MD</div>
+        <div class="filter-pill">LG</div>
+        <div class="filter-pill">XL</div>
+      </div>
+
+      <div class="border"></div>
+
+      <div class="filter-group">Energy Level</div>
+
+      <div class="range_container">
+        <div class="sliders_control">
+          <input class="fromSlider" type="range" value="0" min="0" max="5"/>
+          <input class="toSlider" type="range" value="5" min="0" max="5"/>
+        </div>
+        <div class="form_control">
+          <span class="label">Couch Potato</span>
+          <span class="label">Marathon Runner</span>
+        </div>
+      </div>
+
+      <div class="filter-group top-m">Trainability</div>
+      
+      <div class="range_container">
+        <div class="sliders_control">
+          <input class="fromSlider" type="range" value="0" min="0" max="5"/>
+          <input class="toSlider" type="range" value="5" min="0" max="5"/>
+        </div>
+        <div class="form_control">
+          <span class="label">Independent</span>
+          <span class="label">Eager to Please</span>
+        </div>
+      </div>
+
+      <div class="filter-group top-m">Grooming Needs</div>
+      
+      <div class="range_container">
+        <div class="sliders_control">
+          <input class="fromSlider" type="range" value="0" min="0" max="5"/>
+          <input class="toSlider" type="range" value="5" min="0" max="5"/>
+        </div>
+        <div class="form_control">
+          <span class="label">Wash & Go</span>
+          <span class="label">Salon Regular</span>
+        </div>
+      </div>
+
+      <div class="filter-group top-m">Barking Level</div>
+      
+      <div class="range_container">
+        <div class="sliders_control">
+          <input class="fromSlider" type="range" value="0" min="0" max="5"/>
+          <input class="toSlider" type="range" value="5" min="0" max="5"/>
+        </div>
+        <div class="form_control">
+          <span class="label">Quiet</span>
+          <span class="label">D1 Yapper</span>
+        </div>
+      </div>
+
+      <div class="border"></div>
+
+      <div class="filter-group top-m">Shedding</div>
+
+      <div class="filter-pills top-s" id="shedding-pills">
+        <div class="filter-pill">Low</div>
+        <div class="filter-pill">Medium</div>
+        <div class="filter-pill">High</div>
+      </div>
+
+      <div class="border"></div>
+
+      <div class="filter-group top-m">Good with...</div>
+
+      <div class="checkbox-group">
+        <label class="container">Strangers
+          <input type="checkbox">
+          <span class="checkmark"></span>
+        </label>
+
+        <label class="container">Kids
+          <input type="checkbox">
+          <span class="checkmark"></span>
+        </label>
+
+        <label class="container">Other Dogs
+          <input type="checkbox">
+          <span class="checkmark"></span>
+        </label>
+      </div>
+
+      <div class="border"></div>
+
+      <div class="filter-group top-m">Life Expectancy</div>
+      
+      <div class="range_container">
+        <div class="sliders_control">
+          <input class="fromSlider" type="range" value="7" min="7" max="20"/>
+          <input class="toSlider" type="range" value="20" min="7" max="20"/>
+        </div>
+        <div class="form_control">
+          <span class="label">7 Years</span>
+          <span class="label">20 Years</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOG BREED RESULTS -->
+    <div class="results-side">
+    </div>
+  </section>
+
+  <!-- ABOUT MODAL -->
+  <div id="about-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">hey there, future dog parent! 👋</div>
+      <p>So you've decided you want a dog. Incredible choice. Life-changing decision.</p>
+      
+      <p>But here's the thing — there are hundreds of dog breeds out there, each with their own personality, energy level, quirks, and cuddle preferences. And choosing the wrong fit can be overwhelming for both you and your new pup. That's exactly why I built who's a good fit.</p>
+
+      <p>Who's a good fit allows you to explore dog breeds and figure out which one actually matches your lifestyle. Whether you live in a studio apartment or have a big backyard, work from home or work long hours, want a running buddy or a couch companion — there's a perfect dog out there for you.</p>
+
+      <div class="border"></div>
+
+      <div class="progress-text">How this works</div>
+
+      <p>Finding your perfect match is simple. Use the filters on the left to tell us a little about your lifestyle and preferences — whether you've got kids or other pets, how much dog hair you're willing to tolerate, if you prefer high or low energy dogs. As you adjust each filter, the breeds on the right update instantly to show only the ones that fit. Click into any breed to learn more about them.</p>
+
+      <div class="border"></div>
+
+      <div class="progress-text">Credits to:</div>
+
+      <p>This project is completed as a part of Pratt's <a href="https://www.pratt.edu/courses/programming-user-interfaces/">Building Web Applications</a> course. It is coded with HTML, CSS, and JS with the help of Claude. Dog data is from <a href="https://api-ninjas.com/api/dogs">Dogs API at API Ninjas</a> and photos is from <a href="https://www.thedogapi.com/en">TheDogAPI</a>.</p>
+    </div>
+  </div>
+
+  <!-- DOG BREED MODAL -->
+  <div id="dog-modal" class="modal">
+    <div class="modal-content">
+      <img src="">
+      <div class="modal-header"></div>
+
+      <div class="dog-stats">
+        <div>
+          <div class="progress-text">Energy Level</div>
+          <div class="progress-flex">
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <div class="progress-text"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="progress-text">Trainability</div>
+          <div class="progress-flex">
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <div class="progress-text"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="progress-text">Grooming Needs</div>
+          <div class="progress-flex">
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <div class="progress-text"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="progress-text">Barking Level</div>
+          <div class="progress-flex">
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <div class="progress-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border"></div>
+
+      <div class="status">
+        <div class="green-status"></div>
+        <div></div>
+        <div class="green-status"></div>
+        <div></div>
+      </div>
+
+      <div class="top-s"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
